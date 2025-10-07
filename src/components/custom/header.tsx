@@ -70,7 +70,7 @@ export default function Header() {
           </div>
 
           {/* Contact + Logout */}
-          <div className="flex items-center gap-2 text-sm font-medium md:ml-4">
+          <div className="flex items-center gap-4 text-sm font-medium md:ml-4">
             <Phone className="hover:text-primary" />
             <span>+91 1234567890</span>
             <Button

@@ -4,10 +4,8 @@ import Image from "next/image";
 export default function Home() {
   return (
     <>
-      {/* ✅ Hero Section */}
       <section className="bg-background">
         <div className="container flex flex-col-reverse md:flex-row items-center justify-between w-full px-6 md:px-20 lg:px-36 py-10 md:py-16">
-          {/* 🧀 Left Content */}
           <div className="text-center md:text-left mt-10 md:mt-0">
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black">
               Super Delicious Pizza in <br />
@@ -23,7 +21,6 @@ export default function Home() {
             </Button>
           </div>
 
-          {/* 🍕 Right Image */}
           <div className="flex justify-center md:justify-end">
             <Image
               alt="pizza-main"
