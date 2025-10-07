@@ -1,24 +1,22 @@
-import React from "react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
-import { Phone, ShoppingCart } from "lucide-react";
+"use client";
+import React, { useState } from "react";
+
+import { Phone, ShoppingCart, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="bg-white ">
-      <nav className="container py-4 pl-48 pr-44 justify-between flex items-center ">
-        <div className="flex items-center   gap-3.5  not-first:">
+    <header className="bg-background shadow-sm sticky top-0 z-50">
+      <nav className="container flex items-center justify-between py-4 px-6 md:px-16 lg:px-24">
+        {/* 🔸 Left Logo + Select */}
+        <div className="flex items-center sm:gap-4 md:w-[180px]">
           <svg
             data-testid="logo"
-            width="90"
-            height="27"
+            width="100"
+            height="37"
             viewBox="0 0 90 27"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -35,40 +33,51 @@ export default function Header() {
               fill="#484848"
             />
           </svg>
-
-          <Select>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Corner" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="light">Pizza</SelectItem>
-              <SelectItem value="dark">Cheese</SelectItem>
-              <SelectItem value="system">Burgur</SelectItem>
-            </SelectContent>
-          </Select>
         </div>
 
-        <div className="flex  items-center justify-center space-x-4">
-          <ul className="flex space-x-4 items-center font-medium">
-            <Link href={"/menu"}>
-              <li className="hover:text-primary">Menu</li>
+        {/* 🔸 Hamburger for mobile */}
+        <button
+          className="md:hidden p-2 rounded hover:bg-accent"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+
+        {/* 🔸 Right Nav Section */}
+        <div
+          className={`${
+            menuOpen ? "flex" : "hidden"
+          } flex-col md:flex md:flex-row md:items-center absolute md:static top-16 left-0 w-full md:w-auto bg-background md:bg-transparent p-6 md:p-0 space-y-4 md:space-y-0 md:space-x-6 shadow-md md:shadow-none`}
+        >
+          {/* Links */}
+          <ul className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6 font-medium">
+            <Link href={"/menu"} onClick={() => setMenuOpen(false)}>
+              <li className="hover:text-primary transition-colors">Menu</li>
             </Link>
-            <Link href={"/order"}>
-              <li className="hover:text-primary">Order</li>
+            <Link href={"/order"} onClick={() => setMenuOpen(false)}>
+              <li className="hover:text-primary transition-colors">Order</li>
             </Link>
           </ul>
+
+          {/* Cart */}
           <div className="relative">
-            <Link href={"/cart"}>
+            <Link href={"/cart"} onClick={() => setMenuOpen(false)}>
               <ShoppingCart className="hover:text-primary" />
             </Link>
-            <span className="absolute -top-4 -right-5 h-6 w-6 bg-primary text-white rounded-full px-2">
+            <span className="absolute -top-3 -right-4 h-5 w-5 bg-primary text-white rounded-full text-xs flex items-center justify-center">
               3
             </span>
           </div>
-          <div className="flex items-center gap-2 text-sm font-medium ml-6">
+
+          {/* Contact + Logout */}
+          <div className="flex items-center gap-2 text-sm font-medium md:ml-4">
             <Phone className="hover:text-primary" />
             <span>+91 1234567890</span>
-            <Button size="sm" className="hover:text-amber-200">
+            <Button
+              size="sm"
+              className="hover:text-amber-200"
+              onClick={() => setMenuOpen(false)}
+            >
               Logout
             </Button>
           </div>
